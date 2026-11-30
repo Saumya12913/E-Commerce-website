@@ -5,7 +5,7 @@
 It delivers a complete customer shopping journey and store-operations suite: a dedicated **Website Showcase & Login/Register Intro Gate (`#intro`)**, **8-Language Whole-Page Multilingual interface (`EN / HI / TA / ML / TE / UR / ES / FR`)**, **All-Question AI Customer Assistant Chatbot**, **Universal Virtual Try-On & Item Visualizer**, **Sliding Cart Drawer**, **350 products with 1,050 studio images** (50 products per category, 3 angles per SKU), interactive galleries with hover zoom and lightbox, product comparison, smart wishlist with price-drop alerts, loyalty rewards, digital gift cards, 3-step checkout with printable invoices, 5-step shipment tracking, and a **9-section Admin 2.0 Analytics & Operations Dashboard**.
 
 ---
-
+LIVE URL: https://saumya12913.github.io/E-Commerce-website/
 ## Key Features
 
 ### Storefront, Intro Gate, Multilingual & AI Assistant
