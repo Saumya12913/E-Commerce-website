@@ -1,0 +1,49 @@
+/* ==========================================================================
+   ShopSphere — Responsive Refinements
+   Ensures zero horizontal overflow, clean mobile drawers, and adaptive grids.
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .desktop-only-sidebar {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow-y: auto;
+    border-radius: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .compare-table-wrapper {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .product-list-card {
+    flex-direction: column !important;
+  }
+
+  .product-list-card .product-list-img {
+    width: 100% !important;
+    height: 220px !important;
+  }
+
+  .pd-zoom-stage.is-zooming img {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .toast-container-pos {
+    left: 1rem;
+    right: 1rem;
+    bottom: 5rem;
+  }
+
+  .hero-headline {
+    font-size: 2rem;
+    line-height: 1.14;
+  }
+}

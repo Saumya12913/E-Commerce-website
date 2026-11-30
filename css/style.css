@@ -1,0 +1,299 @@
+/* ==========================================================================
+   ShopSphere 2.0 — Commercial Design System, Typography & Animations
+   Palette: Clean White (#ffffff), Dark Navy (#0f172a), Indigo/Blue (#2563eb / #312e81)
+   ========================================================================== */
+
+:root {
+  --ss-navy: #0f172a;
+  --ss-navy-deep: #0b1220;
+  --ss-indigo: #312e81;
+  --ss-blue: #2563eb;
+  --ss-blue-hover: #1d4ed8;
+  --ss-surface: #ffffff;
+  --ss-bg: #f8fafc;
+  --ss-border: #e2e8f0;
+}
+
+html.dark {
+  --ss-surface: #0f172a;
+  --ss-bg: #020617;
+  --ss-border: #1e293b;
+}
+
+html {
+  font-size: 17px;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.55);
+}
+
+/* 3 & 4. Product Card Hover Elevation & Image Zoom */
+.product-card {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-card .product-img {
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.05);
+}
+
+.product-card .card-hover-reveal {
+  opacity: 0.9;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.product-card:hover .card-hover-reveal {
+  opacity: 1;
+}
+
+/* Product Detail Image Hover Zoom Lens */
+.pd-zoom-stage {
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.pd-zoom-stage img {
+  transition: transform 0.2s ease-out;
+  transform-origin: center center;
+}
+
+.pd-zoom-stage.is-zooming img {
+  transform: scale(1.75);
+}
+
+/* Subtle glass header */
+.glass-nav {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* 8. Animated Dropdown & Mega Menu */
+@keyframes megaDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mega-menu-panel,
+.dropdown-anim {
+  animation: megaDrop 0.18s ease-out both;
+}
+
+/* 1 & 2. Smooth Page Transitions & Section Reveals */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view {
+  animation: fadeSlideUp 0.26s ease-out both;
+}
+
+.reveal-section {
+  animation: fadeSlideUp 0.35s ease-out both;
+}
+
+/* 5. Animated Wishlist Heart & 6. Cart Badge Pop */
+@keyframes cartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.36); }
+  100% { transform: scale(1); }
+}
+
+.badge-pop,
+.heart-pop {
+  animation: cartPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 10. Smooth Chart Animations */
+@keyframes chartRise {
+  from {
+    opacity: 0;
+    transform: scaleY(0.4);
+    transform-origin: bottom;
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+.chart-bar-anim {
+  animation: chartRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 11. Toast Notification Animation */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.toast-item {
+  animation: toastIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 12. Modal Entrance Transition */
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-panel {
+  animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 14. Sidebar Collapse Transition */
+.admin-sidebar {
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 15. Loading Skeleton Shimmer */
+@keyframes ssShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-box {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: ssShimmer 1.4s infinite linear;
+}
+
+html.dark .skeleton-box {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+}
+
+/* Clean Navy + Blue brand wordmark */
+.text-brand-wordmark {
+  color: #0f172a;
+}
+
+html.dark .text-brand-wordmark {
+  color: #f8fafc;
+}
+
+/* Custom range slider styling */
+input[type='range'].ss-range {
+  accent-color: #2563eb;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Comparison Table Highlighting */
+.compare-best-price {
+  background-color: rgba(16, 185, 129, 0.09);
+}
+
+html.dark .compare-best-price {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+
+.compare-best-rating {
+  background-color: rgba(37, 99, 235, 0.09);
+}
+
+html.dark .compare-best-rating {
+  background-color: rgba(37, 99, 235, 0.18);
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles for printable invoices */
+@media print {
+  header,
+  footer,
+  #compare-floating-bar,
+  #toast-container,
+  #back-to-top-btn,
+  #ss-chatbot-root,
+  #cart-drawer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
